@@ -1,7 +1,7 @@
 Name:           ea-nginx-passenger
 Version:        6.2.2
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4552 for more details
-%define release_prefix 3
+%define release_prefix 4
 Release:        %{release_prefix}%{?dist}.cpanel
 Summary:        Provides passenger module for ea-nginx
 License:        MIT
@@ -13,7 +13,7 @@ BuildRequires:  ea-nginx-ngxdev
 # Version floor is load-bearing, not cosmetic. This package carries no patches of
 # its own and builds from the tree ea-passenger-src installs, so without a floor a
 # build can silently use an older, unpatched source tree.
-BuildRequires:  ea-passenger-src >= %{version}
+BuildRequires:  ea-passenger-src >= 6.2.2-2
 
 %if 0%{?rhel} == 7
 BuildRequires: devtoolset-8 devtoolset-8-gcc devtoolset-8-gcc-c++ kernel-devel
@@ -121,6 +121,9 @@ rm -rf %{buildroot}
 %attr(0755,root,root) %{_libdir}/nginx/modules/ngx_http_passenger_module.so
 
 %changelog
+* Tue Dec 01 2026 Rikus Goodell <rikus.goodell@webpros.com> - 6.2.2-4
+- CPANEL-58911: Rebuild against ea-passenger-src 6.2.2-2.
+
 * Tue Nov 24 2026 EA4 Update Bot <cory.mcintire@webpros.com> - 6.2.2-3
 - EA-13676: Build against ea-nginx version v1.31.10
 
