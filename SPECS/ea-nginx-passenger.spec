@@ -1,5 +1,5 @@
 Name:           ea-nginx-passenger
-Version:        6.3.0
+Version:        6.3.1
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4552 for more details
 %define release_prefix 1
 Release:        %{release_prefix}%{?dist}.cpanel
@@ -121,6 +121,9 @@ rm -rf %{buildroot}
 %attr(0755,root,root) %{_libdir}/nginx/modules/ngx_http_passenger_module.so
 
 %changelog
+* Mon Dec 28 2026 Cory McIntire <cory.mcintire@webpros.com> - 6.3.1-1
+- EA-13721: Build against ea-passenger-src 6.3.1
+
 * Mon Dec 14 2026 Cory McIntire <cory.mcintire@webpros.com> - 6.3.0-1
 - EA-13686: Build against ea-passenger-src 6.3.0
 
